@@ -1,0 +1,46 @@
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QHBoxLayout, QVBoxLayout
+import time
+from random import randint
+
+pojelania = ["Добра", "Верных друзей", "Чтобы тебя понимали", "Пусть в новом году твои желания сбудутся", "Тепла, любви и радости"]
+number = randint(0,4)
+pojelanie = pojelania[number]
+
+app = QApplication([])
+
+window_2027 = QWidget()
+window_2027.setWindowTitle("С НОВЫМ ГОДОМ")
+window_2027.setStyleSheet("background-color: green;")
+window_2027.resize(600, 600)
+
+new_year_button = QPushButton("🎄")
+new_year_button.setStyleSheet("background-color: white;")
+
+label_pojelanie = QLabel("Нажми кнопку, и увидишь пожелание на новый год)))")
+label_pojelanie.setStyleSheet("background-color: green; color: white;")
+
+new_year_label = QLabel(pojelanie)
+new_year_label.setStyleSheet("background-color: green; color: white;")
+
+all_layout = QHBoxLayout()
+button_layout = QHBoxLayout()
+label_layout = QHBoxLayout()
+
+def button_pushed():
+    time.sleep(3)
+    label_layout.addWidget(new_year_label)
+    new_year_button.hide()
+    label_pojelanie.hide()
+
+new_year_button.clicked.connect(button_pushed)
+
+button_layout.addWidget(new_year_button)
+label_layout.addWidget(label_pojelanie)
+all_layout.addLayout(button_layout)
+all_layout.addLayout(label_layout)
+
+window_2027.setLayout(all_layout)
+
+window_2027.show()
+app.exec_()
